@@ -333,7 +333,7 @@ public class OrientationDisplayer {
     			
     			for (OrientationDataRow dataRow : dataRowList) {
         			
-        			if( orientationPoint.getPointID().equals(dataRow.directionPointId.getText()) ) {
+        			if( orientationPoint.getPointID().equalsIgnoreCase(dataRow.directionPointId.getText()) ) {
         				dataRow.directionPointY.setText(String.valueOf(orientationPoint.getX_coord()));
         				dataRow.directionPointX.setText(String.valueOf(orientationPoint.getY_coord()));
         			}	
@@ -343,7 +343,7 @@ public class OrientationDisplayer {
     			
     			for (OrientationDataRow dataRow : dataRowList) {
     				
-    			if( orientationData.getDirectionPointId().equals(dataRow.directionPointId.getText()) ) {
+    			if( orientationData.getDirectionPointId().equalsIgnoreCase(dataRow.directionPointId.getText()) ) {
     			dataRow.azimuthAngelValue.setText(orientationData.getAzimuthAngelValue());
 				dataRow.distanceValue.setText(orientationData.getDistanceValue());
 				dataRow.directionAngelValue.setText(orientationData.getDirectionAngelValue());
@@ -361,7 +361,7 @@ public class OrientationDisplayer {
     		
     		for (OrientationDataRow dataRow : dataRowList) {
     			
-    			if( orientationData.getDirectionPointId().equals(dataRow.directionPointId.getText()) ) {
+    			if( orientationData.getDirectionPointId().equalsIgnoreCase(dataRow.directionPointId.getText()) ) {
     				dataRow.azimuthAngelValue.setText(orientationData.getAzimuthAngelValue());
     				dataRow.distanceValue.setText(orientationData.getDistanceValue());
     				dataRow.directionAngelValue.setText(orientationData.getDirectionAngelValue());
