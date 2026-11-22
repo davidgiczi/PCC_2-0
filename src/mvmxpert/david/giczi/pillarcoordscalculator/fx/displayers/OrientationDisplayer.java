@@ -328,27 +328,32 @@ public class OrientationDisplayer {
     private void displayDataForOrientation() {
     		standingPointY.setText(String.valueOf(measuredPillarDataController.orientation.getStandingPoint().getX_coord()));
     		standingPointX.setText(String.valueOf(measuredPillarDataController.orientation.getStandingPoint().getY_coord()));
+    		
     		for (Point orientationPoint : measuredPillarDataController.orientation.getOrientationPointList()) {
-				dataRowList.get(measuredPillarDataController.orientation.getOrientationPointList().indexOf(orientationPoint))
-				.directionPointY.setText(String.valueOf(orientationPoint.getX_coord()));
-				dataRowList.get(measuredPillarDataController.orientation.getOrientationPointList().indexOf(orientationPoint))
-				.directionPointX.setText(String.valueOf(orientationPoint.getY_coord()));
-			}
+    			
+    			for (OrientationDataRow dataRow : dataRowList) {
+        			
+        			if( orientationPoint.getPointID().equals(dataRow.directionPointId.getText()) ) {
+        				dataRow.directionPointY.setText(String.valueOf(orientationPoint.getX_coord()));
+        				dataRow.directionPointX.setText(String.valueOf(orientationPoint.getY_coord()));
+        			}	
+    		}
+	}
     		for (OrientationData orientationData : measuredPillarDataController.orientation.orientationResultData) {
-    			dataRowList.get(measuredPillarDataController.orientation.orientationResultData.indexOf(orientationData))
-    			.azimuthAngelValue.setText(orientationData.getAzimuthAngelValue());
-    			dataRowList.get(measuredPillarDataController.orientation.orientationResultData.indexOf(orientationData))
-    			.distanceValue.setText(orientationData.getDistanceValue());
-    			dataRowList.get(measuredPillarDataController.orientation.orientationResultData.indexOf(orientationData))
-    			.directionAngelValue.setText(orientationData.getDirectionAngelValue());
-    			dataRowList.get(measuredPillarDataController.orientation.orientationResultData.indexOf(orientationData))
-    			.orientationAngelValue.setText(orientationData.getOrientationAngelValue());
-    			dataRowList.get(measuredPillarDataController.orientation.orientationResultData.indexOf(orientationData))
-    			.orientedDirectionValue.setText(orientationData.getOrientedDirectionValue());
+    			
+    			for (OrientationDataRow dataRow : dataRowList) {
+    				
+    			if( orientationData.getDirectionPointId().equals(dataRow.directionPointId.getText()) ) {
+    			dataRow.azimuthAngelValue.setText(orientationData.getAzimuthAngelValue());
+				dataRow.distanceValue.setText(orientationData.getDistanceValue());
+				dataRow.directionAngelValue.setText(orientationData.getDirectionAngelValue());
+				dataRow.orientationAngelValue.setText(orientationData.getOrientationAngelValue());
+				dataRow.orientedDirectionValue.setText(orientationData.getOrientedDirectionValue());
+    		}
 		}	
-    		mediumOrientationData.setText(measuredPillarDataController.orientation.getAveOrientation());
     }
-    
+    		mediumOrientationData.setText(measuredPillarDataController.orientation.getAveOrientation());
+  }
     
     private void refreshDisplayerData() {
     	
