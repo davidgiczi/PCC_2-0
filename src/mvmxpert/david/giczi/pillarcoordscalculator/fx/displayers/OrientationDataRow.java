@@ -74,6 +74,7 @@ public class OrientationDataRow extends HBox{
     	orientedDirectionValue.setPrefWidth(WIDTH);
     	orientedDirectionValue.setPrefHeight(HEIGHT);
     	orientedDirectionValue.setAlignment(Pos.CENTER);
+    	orientedDirectionValue.setCursor(Cursor.HAND);
     	useData.setTranslateX(10);
     	useData.setTranslateY(10);
     	useData.setCursor(Cursor.HAND);

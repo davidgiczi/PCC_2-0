@@ -2055,10 +2055,11 @@ public class MeasuredPillarDataController {
    }
     
     public void setOrientedAngleIntoReportedFile(String standingPointId, String directionPointId, String orientedAngleValue) {
-    
-    measurmentDataDisplayer.setOrientedAngleDataForDisplayer(standingPointId, directionPointId, orientedAngleValue);
-    
-    FXHomeWindow.homeController.getInfoMessage("Táj.irányért. MJK-hoz hozzáadva", 
-			standingPointId.toUpperCase() + " → " + directionPointId + " → " + orientedAngleValue);
+    	int option = FXHomeWindow.homeController.getYesNoMessage("Táj.irányértéket az MJK-hoz hozzáadja?", 
+ 				standingPointId.toUpperCase() + " → " + directionPointId + " → " + orientedAngleValue);
+    	 if( Math.abs(option) == 1 ) {
+    		 return;
+    	 }
+    	 measurmentDataDisplayer.setOrientedAngleDataForDisplayer(standingPointId, directionPointId, orientedAngleValue);
 }
 	}
