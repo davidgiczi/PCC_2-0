@@ -57,7 +57,7 @@ public class MeasurmentDataDisplayer {
 	        stage.setOnCloseRequest(windowEvent -> {
 	          
 			getDisplayerData();
-				
+			measuredPillarDataController.fxHomeWindow.orientationItem.setDisable(true);	
 	        	if( measuredPillarDataController
 	        			.getConfirmationAlert("Jegyzőkönyv mentése", "Kívánod a jegyzőkönyvet fájlba menteni?") ) {
 	        		
@@ -155,7 +155,8 @@ public class MeasurmentDataDisplayer {
 		    				false, true, true, true, true, true, true, true, true, true,
 		    				true, true, true, true, true, true);
 	    			measuredPointRow.setMeasuredPillarDataController(measuredPillarDataController);
-	    			measuredPointRow.setId("MEAS_" + measuredPointData.getRowNumber());
+	    			measuredPointRow.setId("MEAS_" + measuredPointData.getMeasuredPointName() +
+	    			"_" + standingPointData.getStandingPointName());
 	    			measuredPointRow.getRowNumber().setText(measuredPointData.getRowNumber());
 	    			measuredPointRow.getMeasuredPointNameField().setText(measuredPointData.getMeasuredPointName());
 	    			measuredPointRow.getMeasuredPointYField().setText(measuredPointData.getMeasuredPointY());
@@ -438,10 +439,34 @@ public class MeasurmentDataDisplayer {
 	    	
 	    }
 	    
+	    
+	    public void setOrientedAngleDataForDisplayer(String standingPointId, String directionPointId, String orientedAngleValue) {
+	    		for (Node row : ROWS.getChildren()) {
+	    		
+	    		if(	row.getId() == null ) {continue;}
+	    		
+	    		MeasDataRow measDataRow = (MeasDataRow) row;
+	    		String[] idComponents = measDataRow.getId().split("_");
+	    		
+	    		if( idComponents.length == 4 && 
+	    				idComponents[1].equalsIgnoreCase(directionPointId) &&
+	    					standingPointId.toUpperCase().endsWith(idComponents[3])) {
+	    			
+	    			if( ROWS.getChildren().indexOf(row) % 2 == 0) {
+	    				measDataRow.getHorizontalAngleField().setStyle("-fx-control-inner-background:#F4F4F4;-fx-text-fill: #00CF00;");
+	    			}
+	    			else {
+	    				measDataRow.getHorizontalAngleField().setStyle("-fx-text-fill: #00CF00;");
+	    			}
+	    			
+	    			measDataRow.getHorizontalAngleField().setText(orientedAngleValue);
+	    		}
+	    	} 
+	    }
+	    
 	    public void getDisplayerData() throws RuntimeException {
-	    	
+	    
 	    	try {
-	    	
 	    	standingPointDataStore.clear();
 	    	theoreticalPointDataStore.clear();
 	    	RowData standingPointRow = null;
@@ -464,7 +489,6 @@ public class MeasurmentDataDisplayer {
 	    				standingPointRow.setStandingPointX(measDataRow.getStandingPointXField().getText());
 	    				standingPointRow.setStandingPointZ(measDataRow.getStandingPointZField().getText());
 	    				standingPointRow.setTotalStationHeight(measDataRow.getTotalStationHeightField().getText());
-	    				
 	    			}
 	    			else if(row.getId().startsWith("MEAS")){
 	    				RowData measPointRow = new RowData();

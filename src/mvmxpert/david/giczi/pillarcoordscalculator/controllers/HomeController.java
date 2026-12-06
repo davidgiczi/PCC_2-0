@@ -227,7 +227,7 @@ public class HomeController {
 	
 	public void getInfoMessage(String title, String message) {
 		JOptionPane.showMessageDialog(null, message, title, JOptionPane.INFORMATION_MESSAGE);
-	}
+		}
 
 	public int getYesNoMessage(String title, String message) {
 		Object[] options = {"Igen", "Nem"};

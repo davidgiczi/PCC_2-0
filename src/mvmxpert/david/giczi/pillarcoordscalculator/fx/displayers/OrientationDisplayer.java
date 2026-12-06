@@ -146,9 +146,23 @@ public class OrientationDisplayer {
 			dataRow.distanceValue.setFont(dataFont);
 			dataRow.directionAngelValue.setFont(dataFont);
 			dataRow.orientationAngelValue.setFont(dataFont);
+			dataRow.orientationAngelValue.setStyle("-fx-text-fill: blue;");
 			dataRow.orientedDirectionValue.setFont(dataFont);
 			dataRow.orientedDirectionValue.setStyle("-fx-text-fill: #00CF00;");
-			dataRow.orientationAngelValue.setStyle("-fx-text-fill: blue;");
+			dataRow.orientedDirectionValue.setOnMouseClicked( event -> {
+				 if( !dataRow.useData.isDisabled() &&
+						 dataRow.useData.isSelected() &&
+						 	!dataRow.orientedDirectionValue.getText().isEmpty() && 
+						 		event.getClickCount() ==  2 ) {
+					 
+					 measuredPillarDataController
+					 .setOrientedAngleIntoReportedFile(standingPointId.getText(), 
+							 dataRow.directionPointId.getText(), dataRow.orientedDirectionValue.getText());
+					 
+					 
+					 
+				 }
+			});
 			dataRow.useData.setOnAction( e -> {
 				
 				this.inputData = getOrientationInputData();
@@ -262,10 +276,13 @@ public class OrientationDisplayer {
     	calcButton.setOnAction( c ->{
     		
     		this.inputData = getOrientationInputData();
-    		if(  inputData.size() < 2 ) {
+    		if( inputData == null ||  inputData.size() < 2 ) {
     			return;
     		}
     		getYesNoMessageForOrientation();
+    		if( !measuredPillarDataController.calcOrientation(inputData, isOrientationByDistance) ) {
+    			return;
+    		}
     		displayDataForOrientation();
     		for (OrientationDataRow dataRow : dataRowList) {
     			dataRow.useData.setDisable(false);
@@ -298,7 +315,6 @@ public class OrientationDisplayer {
 			this.isOrientationByDistance = false;
 			stage.setTitle("Tájékozás - [egységsúly]");
 		}
-		measuredPillarDataController.calcOrientation(inputData, isOrientationByDistance);
     }
     
     private List<String> getOrientationInputData(){

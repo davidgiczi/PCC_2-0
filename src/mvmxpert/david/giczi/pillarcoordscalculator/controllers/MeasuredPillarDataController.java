@@ -2025,7 +2025,7 @@ public class MeasuredPillarDataController {
     	return info;
 	}
     
-    public void calcOrientation(List<String> inputData, boolean isOrientationByDistance) {
+    public boolean calcOrientation(List<String> inputData, boolean isOrientationByDistance) {
     	measurmentDataDisplayer.getDisplayerData();
     	List<RowData> orientationPointDataList = new ArrayList<>();
     	for (RowData rowData : measurmentDataDisplayer.getStandingPointDataStore()) {
@@ -2046,9 +2046,19 @@ public class MeasuredPillarDataController {
     	
     	try {
     		this.orientation = new Orientation(orientationPointDataList, isOrientationByDistance);
+    		return true;
     	}
     	catch (NumberFormatException e) {
     		FXHomeWindow.homeController.getInfoMessage("Adat beolvasási hiba", "Tájékozás adatai nem olvashatók.");
+    		return false;
     	}
    }
+    
+    public void setOrientedAngleIntoReportedFile(String standingPointId, String directionPointId, String orientedAngleValue) {
+    
+    measurmentDataDisplayer.setOrientedAngleDataForDisplayer(standingPointId, directionPointId, orientedAngleValue);
+    
+    FXHomeWindow.homeController.getInfoMessage("Táj.irányért. MJK-hoz hozzáadva", 
+			standingPointId.toUpperCase() + " → " + directionPointId + " → " + orientedAngleValue);
 }
+	}

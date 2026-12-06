@@ -24,6 +24,7 @@ public class FXHomeWindow extends Application {
 
 	private AnchorPane pane;
 	public Stage homeStage;
+	public MenuItem orientationItem;
 	public static HomeController homeController;
 	public static Menu setBaseData;
 	public static Menu controlSteakoutedPoint;
@@ -130,9 +131,9 @@ public class FXHomeWindow extends Application {
 		});
 		MenuItem calcPillarBaseCenter = new MenuItem("OH középpont számítása");
 		calcPillarBaseCenter.setOnAction( c ->{homeController.measuredPillarDataController.calcPillarCenterPoints();});
-		MenuItem orientation = new MenuItem("Tájékozás");
-		orientation.setDisable(true);
-		orientation.setOnAction(e -> {
+		orientationItem = new MenuItem("Tájékozás");
+		orientationItem.setDisable(true);
+		orientationItem.setOnAction(e -> {
 			this.homeStage.hide();
 			new OrientationDisplayer(homeController.measuredPillarDataController, Location.CENTRUM);
 		});
@@ -141,7 +142,9 @@ public class FXHomeWindow extends Application {
 			MeasuredPillarDataController.IS_RUNNING_PROCESS_OK = false;
 			homeController.measuredPillarDataController.openMeasurmentFXDisplayer();
 			homeController.measuredPillarDataController.openIntersectionInputDataWindow();
-			orientation.setDisable(false);
+			if( homeController.measuredPillarDataController.measurmentDataDisplayer != null ) {
+				orientationItem.setDisable(false);
+			}
 			homeStage.hide();
 			if( homeController.measuredPillarDataController.measurmentDataDisplayer == null ) {
 			homeController.measuredPillarDataController.intersectionInputDataWindow.calcButton.setText("Feldolgoz");
@@ -160,7 +163,7 @@ public class FXHomeWindow extends Application {
 		});
 		pillarProject.getItems().addAll(openPillarProject, createPillarProject, 
 				new SeparatorMenuItem(), calcPillarBaseCenter, new SeparatorMenuItem(), openIntersection, createIntersection,
-				new SeparatorMenuItem(), orientation);
+				new SeparatorMenuItem(), orientationItem);
 		menuBar.getMenus().addAll(projectProcess, setBaseData, controlSteakoutedPoint, pillarProject);
 		VBox vBox = new VBox(menuBar);
 		vBox.setPrefWidth(550);
