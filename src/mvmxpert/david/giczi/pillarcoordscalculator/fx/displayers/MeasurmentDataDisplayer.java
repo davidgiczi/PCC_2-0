@@ -475,8 +475,8 @@ public class MeasurmentDataDisplayer {
     		if( measDataRow.getMeasuredPointSignField().getText().equalsIgnoreCase(intersectionPoint.getPointID())) {
     			
     			if( ROWS.getChildren().indexOf(row) % 2 == 0) {
-    				measDataRow.getMeasuredPointXField().setStyle("-fx-control-inner-background:#F4F4F4;blue;");
-    				measDataRow.getMeasuredPointYField().setStyle("-fx-control-inner-background:#F4F4F4;blue;");
+    				measDataRow.getMeasuredPointXField().setStyle("-fx-control-inner-background:#F4F4F4;-fx-text-fill:blue;");
+    				measDataRow.getMeasuredPointYField().setStyle("-fx-control-inner-background:#F4F4F4;-fx-text-fill:blue;");
     			}
     			else {
     				measDataRow.getMeasuredPointXField().setStyle("-fx-text-fill:blue;");
