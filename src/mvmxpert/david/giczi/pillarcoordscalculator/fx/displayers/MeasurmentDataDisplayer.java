@@ -20,6 +20,7 @@ import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 import mvmxpert.david.giczi.pillarcoordscalculator.controllers.MeasuredPillarDataController;
 import mvmxpert.david.giczi.pillarcoordscalculator.fileprocess.PLRFileProcess;
+import mvmxpert.david.giczi.pillarcoordscalculator.service.MeasPoint;
 import mvmxpert.david.giczi.pillarcoordscalculator.service.RowData;
 import mvmxpert.david.giczi.pillarcoordscalculator.service.TheoreticalPointData;
 
@@ -453,16 +454,40 @@ public class MeasurmentDataDisplayer {
 	    					standingPointId.toUpperCase().endsWith(idComponents[3])) {
 	    			
 	    			if( ROWS.getChildren().indexOf(row) % 2 == 0) {
-	    				measDataRow.getHorizontalAngleField().setStyle("-fx-control-inner-background:#F4F4F4;-fx-text-fill: #00CF00;");
+	    				measDataRow.getHorizontalAngleField().setStyle("-fx-control-inner-background:#F4F4F4;-fx-text-fill:blue;");
 	    			}
 	    			else {
-	    				measDataRow.getHorizontalAngleField().setStyle("-fx-text-fill: #00CF00;");
+	    				measDataRow.getHorizontalAngleField().setStyle("-fx-text-fill:blue;");
 	    			}
 	    			
 	    			measDataRow.getHorizontalAngleField().setText(orientedAngleValue);
 	    		}
 	    	} 
 	    }
+	    
+	    public void setIntersectionResultDataForDisplayer(MeasPoint intersectionPoint) {
+    		for (Node row : ROWS.getChildren()) {
+    		
+    		if(	row.getId() == null ) {continue;}
+    		
+    		MeasDataRow measDataRow = (MeasDataRow) row;
+    		
+    		if( measDataRow.getMeasuredPointSignField().getText().equalsIgnoreCase(intersectionPoint.getPointID())) {
+    			
+    			if( ROWS.getChildren().indexOf(row) % 2 == 0) {
+    				measDataRow.getMeasuredPointXField().setStyle("-fx-control-inner-background:#F4F4F4;blue;");
+    				measDataRow.getMeasuredPointYField().setStyle("-fx-control-inner-background:#F4F4F4;blue;");
+    			}
+    			else {
+    				measDataRow.getMeasuredPointXField().setStyle("-fx-text-fill:blue;");
+    				measDataRow.getMeasuredPointYField().setStyle("-fx-text-fill:blue;");
+    			}
+    			
+    			measDataRow.getMeasuredPointYField().setText(String.format("%10.3f", intersectionPoint.getX_coord()).replace(",", "."));
+    			measDataRow.getMeasuredPointXField().setText(String.format("%10.3f", intersectionPoint.getY_coord()).replace(",", "."));
+    		}
+    	} 
+    }
 	    
 	    public void getDisplayerData() throws RuntimeException {
 	    

@@ -963,6 +963,10 @@ public class MeasuredPillarDataController {
     
     private void getIntersectionMeasureData() {
     	
+    	if( measurmentDataDisplayer == null ) {
+    		return;
+    	}
+    	
     	measurmentDataDisplayer.getDisplayerData();
     	measurmentDataDisplayer.collectSecondMeasurementValue();
     	
@@ -2061,5 +2065,13 @@ public class MeasuredPillarDataController {
     		 return;
     	 }
     	 measurmentDataDisplayer.setOrientedAngleDataForDisplayer(standingPointId, directionPointId, orientedAngleValue);
+}
+    public void setIntersectionPointDataIntoReportedFile() {
+    	int option = FXHomeWindow.homeController.getYesNoMessage("MJK-hoz hozzáadás", 
+ 				"Az előmetszett pontot hozzáadja az MJK-hoz?");
+    	 if( Math.abs(option) == 1 ) {
+    		 return;
+    	 }
+    	 measurmentDataDisplayer.setIntersectionResultDataForDisplayer(intersection.getIntersectionPoint());
 }
 	}
