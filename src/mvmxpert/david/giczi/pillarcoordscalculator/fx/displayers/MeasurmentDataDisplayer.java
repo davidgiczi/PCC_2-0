@@ -477,14 +477,17 @@ public class MeasurmentDataDisplayer {
     			if( ROWS.getChildren().indexOf(row) % 2 == 0) {
     				measDataRow.getMeasuredPointXField().setStyle("-fx-control-inner-background:#F4F4F4;-fx-text-fill:blue;");
     				measDataRow.getMeasuredPointYField().setStyle("-fx-control-inner-background:#F4F4F4;-fx-text-fill:blue;");
+    				measDataRow.getMeasuredPointZField().setStyle("-fx-control-inner-background:#F4F4F4;-fx-text-fill:blue;");
     			}
     			else {
     				measDataRow.getMeasuredPointXField().setStyle("-fx-text-fill:blue;");
     				measDataRow.getMeasuredPointYField().setStyle("-fx-text-fill:blue;");
+    				measDataRow.getMeasuredPointZField().setStyle("-fx-text-fill:blue;");
     			}
     			
     			measDataRow.getMeasuredPointYField().setText(String.format("%10.3f", intersectionPoint.getX_coord()).replace(",", "."));
     			measDataRow.getMeasuredPointXField().setText(String.format("%10.3f", intersectionPoint.getY_coord()).replace(",", "."));
+    			measDataRow.getMeasuredPointZField().setText(String.format("%10.3f", intersectionPoint.getZ_coord()).replace(",", "."));
     		}
     	} 
     }
