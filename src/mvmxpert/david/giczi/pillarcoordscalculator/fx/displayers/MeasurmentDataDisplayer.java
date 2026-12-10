@@ -487,7 +487,7 @@ public class MeasurmentDataDisplayer {
     			
     			measDataRow.getMeasuredPointYField().setText(String.format("%10.3f", intersectionPoint.getX_coord()).replace(",", "."));
     			measDataRow.getMeasuredPointXField().setText(String.format("%10.3f", intersectionPoint.getY_coord()).replace(",", "."));
-    			measDataRow.getMeasuredPointZField().setText(String.format("%10.3f", intersectionPoint.getZ_coord()).replace(",", "."));
+    			measDataRow.getMeasuredPointZField().setText(String.format("%5.3f", intersectionPoint.getZ_coord()).replace(",", "."));
     		}
     	} 
     }
